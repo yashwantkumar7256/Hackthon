@@ -10,7 +10,13 @@ export const chatWithAI = async (req, res) => {
 
   try {
 
-    const { userId, question } = req.body;
+    const { userId} = req.body;
+    const question=req.body.e.question
+    console.log(req.body)
+    console.log(userId)
+        console.log(req.body.e.question)
+         console.log("ques :",question)
+
 
     // 1. Validate input
     if (!userId || !question) {
