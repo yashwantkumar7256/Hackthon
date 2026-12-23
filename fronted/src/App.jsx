@@ -1,48 +1,96 @@
 import React, { useState } from 'react'
-import ChatInput from './components/ChatInput'
-import Sidebar from './components/Sidebar'
 import axios from "axios"
-import { useForm } from "react-hook-form"
+import { useForm } from 'react-hook-form';
 
 const App = () => {
-  
-  const {register,handleSubmit,reset,formState:{errors}}=useForm()
 
-  const [ans,setAns]=useState([])
+  const [chat, setChat] = useState([])
 
-const SubmitHandler= async (e)=>{
-  const userId="yash"
-  console.log(e)
- const res = await axios.post("http://localhost:3000/api/ai/chat",{ e,userId});
- console.log(res.data.answer)
- setAns(res.data.answer)
-  
-  alert("helo")
-}
+  const { register, handleSubmit, reset } = useForm()
+
+  const submitHandler = async (data) => {
+
+    try {
+
+      // API request
+      const res = await axios.post(
+        "http://localhost:3000/api/ai/chat",
+        data
+      )
+
+      // Previous chat + new question and answer
+      setChat((prev) => [
+        ...prev,
+        {
+          question: data.question,
+          answer: res.data.answer
+        }
+      ])
+
+      reset()
+
+    } catch (err) {
+      console.log(err)
+    }
+
+  }
 
   return (
+    <div className='bg-black h-screen flex flex-col'>
 
-    
+      {/* Chat Display */}
+      <div className='h-[90vh] p-5 overflow-auto'>
 
-    <div>
-<div>
+        {chat.map((item, index) => (
 
-<form action={handleSubmit(SubmitHandler)}>
+          <div key={index} className='mb-6'>
 
-<input {...register("question")} type="text" placeholder='enter your question' />
+            {/* Question */}
+            <div className='flex justify-end mb-3'>
+              <div className='bg-blue-500 text-white p-3 rounded-2xl max-w-[70%]'>
+                {item.question}
+              </div>
+            </div>
 
-<button  type='submit'> submit</button>
+            {/* Answer */}
+            <div className='flex justify-start'>
+              <div className='bg-gray-800 text-white p-3 rounded-2xl max-w-[80%] whitespace-pre-wrap'>
+                {item.answer}
+              </div>
+            </div>
 
-</form>
-  
-</div>
-      
-      hello
+          </div>
 
-      <div>
-        <ChatInput/>
-        <div className='bg-black h-100 w- text-white'>response : {ans}</div>
+        ))}
+
       </div>
+
+      {/* Input */}
+      <div className='bg-white mx-5 mb-4 rounded-2xl flex items-center p-2'>
+
+        <form
+          onSubmit={handleSubmit(submitHandler)}
+          className='flex w-full'
+        >
+
+          <input
+            {...register("question", { required: true })}
+            className='bg-amber-100 w-full p-3 rounded-2xl outline-none'
+            type="text"
+            placeholder='Ask your question...'
+          />
+
+          <button
+            className='bg-blue-500 text-white rounded-xl px-5 mx-2'
+            type='submit'
+          >
+            Send
+          </button>
+
+        </form>
+
+      </div>
+
     </div>
   )
 }
