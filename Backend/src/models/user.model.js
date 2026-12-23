@@ -12,7 +12,7 @@ const userSchema= new mongoose.Schema({
     password:{
         type:String,
         minlength:5,
-        maxlength:20,
+        maxlength:110,
 
     },
     email:{
@@ -22,6 +22,9 @@ const userSchema= new mongoose.Schema({
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
       "Please enter a valid email address"
     ]
+    },
+   refreshToken:{
+        type:String
     }
 
 },
