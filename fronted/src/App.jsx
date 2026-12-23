@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import axios from "axios"
 import { useForm } from 'react-hook-form';
 
+
 const App = () => {
 
   const [chat, setChat] = useState([])
@@ -40,7 +41,12 @@ const App = () => {
 
       {/* Chat Display */}
       <div className='h-[90vh] p-5 overflow-auto'>
-
+       <div className="flex justify-center items-center py-6">
+  <div className="bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 text-xl sm:text-2xl font-extrabold tracking-wide uppercase px-8 py-3 rounded-full shadow-lg shadow-amber-500/20 border border-amber-300/50 transition-transform duration-300 hover:scale-105">
+    0 Limits Welcomes You
+  </div>
+</div>
+           
         {chat.map((item, index) => (
 
           <div key={index} className='mb-6'>
@@ -90,6 +96,7 @@ const App = () => {
         </form>
 
       </div>
+
 
     </div>
   )
